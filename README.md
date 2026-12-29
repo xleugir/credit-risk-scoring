@@ -2,7 +2,7 @@
 
 Can a model rank the likelihood of next-month credit card default and produce reliable probabilities? This educational project compares logistic regression, random forests, XGBoost and LightGBM on Taiwan credit card data. It does not evaluate real credit applications.
 
-**Status** · Probability calibration and validation selection complete. Threshold selection and the final evaluation are pending.
+**Status** · Calibrated model and decision policy frozen on validation. The final test remains locked.
 
 ## Power BI · portfolio risk and decision thresholds
 
@@ -73,6 +73,16 @@ The sigmoid-calibrated Random Forest achieved the lowest validation Brier loss
 3,000 validation accounts and leaves the final test untouched.
 
 ![Validation reliability by family](reports/figures/calibration.png)
+
+## Decision policy
+
+[Validation cost simulation and sensitivity analysis](reports/policy.md) | [Exact policy results](reports/policy.json)
+
+At hypothetical costs of one unit per false alert and five per missed default,
+the frozen threshold is approximately 15.55%. On validation it flags 48.10% of accounts
+and detects 80.39% of defaults. This is a retrospective simulation in arbitrary units.
+
+![Validation costs by decision threshold](reports/figures/threshold_costs.png)
 
 ## Study design
 
