@@ -49,6 +49,13 @@ the tables and figures from JSON alone with `uv run --locked python -m credit_ri
 The original holdout is now spent. Any future model selection requires a new
 independent evaluation sample.
 
+## Local scoring service
+
+[FastAPI and Swagger guide](docs/api.md) | [Synthetic request](examples/predict.json)
+
+The local service exposes readiness and next-month default predictions using
+the same frozen pipeline and policy. Model files stay outside Git.
+
 ## Power BI · portfolio risk and decision thresholds
 
 [Dashboard guide and DAX checks](powerbi/README.md) | [Synthetic PBIP](powerbi/demo/Risk.pbip)
