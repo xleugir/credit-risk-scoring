@@ -1,8 +1,8 @@
 # Credit Risk Scoring & Explainable Machine Learning
 
-Can a model rank the likelihood of next-month credit card default and produce reliable probabilities? This educational project compares logistic regression, random forests and XGBoost on Taiwan credit card data. It does not evaluate real credit applications.
+Can a model rank the likelihood of next-month credit card default and produce reliable probabilities? This educational project compares logistic regression, random forests, XGBoost and LightGBM on Taiwan credit card data. It does not evaluate real credit applications.
 
-**Status** · Financial preprocessing checked on training folds. Model selection and final evaluation are pending.
+**Status** · Training-only model comparison complete. Calibration, final selection and holdout evaluation are pending.
 
 ## Power BI · portfolio risk and decision thresholds
 
@@ -47,6 +47,21 @@ After local intake, run the paired five-fold diagnostic with a fixed logistic re
 
 ```sh
 uv run --locked python -m credit_risk.check_features
+```
+
+## Model comparison
+
+[Training-only benchmark](reports/models.md) | [Full comparison tables](reports/cv_tables.md) | [Aggregate fold scores](reports/benchmark.json)
+
+The study compares an empirical prior, logistic regression, random forests, XGBoost
+and LightGBM on identical stratified folds. Matched searches isolate changes in
+class weights and financial features. No external split enters the search.
+
+![Cross-validation stability and training gaps](reports/figures/cv_stability.png)
+
+```sh
+uv run --locked --group boost python -m credit_risk.benchmark
+uv run --locked python -m credit_risk.benchmark_report
 ```
 
 ## Study design
