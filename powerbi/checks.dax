@@ -1,4 +1,4 @@
-// Run in DAX query view. Compare the 303 rows with checks.csv for this snapshot.
+// Run against the refreshed local snapshot. All fields are aggregate measures.
 EVALUATE
 SELECTCOLUMNS (
     CROSSJOIN ( VALUES ( Pick[ThresholdPct] ), VALUES ( Penalty[Weight] ) ),
@@ -9,6 +9,20 @@ SELECTCOLUMNS (
     "tp", [TP],
     "tn", [TN],
     "cost", [Cost],
-    "cost_1000", [Cost per 1000]
+    "cost_1000", [Cost per 1000],
+    "precision", [Precision],
+    "recall", [Recall],
+    "flag_rate", [Flag rate],
+    "benchmark", [Benchmark],
+    "saving", [Relative saving],
+    "accounts", [Accounts],
+    "defaults", [Defaults],
+    "rate", [Default rate],
+    "mean_pd", [Mean PD],
+    "brier", [Brier score],
+    "line_cost", VAR k = Pick[ThresholdPct] RETURN CALCULATE ( [Cost by cut], Curve[CutPct] = k ),
+    "active", VAR k = Pick[ThresholdPct] RETURN CALCULATE ( [Active point], Curve[CutPct] = k ),
+    "line_fp", VAR k = Pick[ThresholdPct] RETURN CALCULATE ( [False alerts], Curve[CutPct] = k ),
+    "line_fn", VAR k = Pick[ThresholdPct] RETURN CALCULATE ( [Missed defaults], Curve[CutPct] = k )
 )
 ORDER BY [cut_pct], [fn_weight]

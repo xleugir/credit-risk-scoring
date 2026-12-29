@@ -2,11 +2,24 @@
 
 Can a model rank the likelihood of next-month credit card default and produce reliable probabilities? This educational project compares logistic regression, random forests, XGBoost and LightGBM on Taiwan credit card data. It does not evaluate real credit applications.
 
-**Status** · Frozen model explained and audited on validation. The final test remains locked.
+**Status** · Power BI validation dashboard reconciled with Python. The final test remains locked.
 
 ## Power BI · portfolio risk and decision thresholds
 
-[Open the dashboard guide](powerbi/README.md). The project in powerbi/demo/Risk.pbip contains synthetic aggregates, DAX measures and two report pages. Explore default rates by risk band, then change the threshold and the relative penalty for missed defaults. Inspect the reference costs using `python -m credit_risk.powerbi`. The real snapshot must use validation predictions only. Power BI Desktop compatibility and visual output require a local check.
+[Dashboard guide and DAX checks](powerbi/README.md) | [Synthetic PBIP](powerbi/demo/Risk.pbip)
+
+The frozen model scored 3,000 validation accounts. These two pages were exported
+from Power BI Desktop. Only aggregate views are shown. The local validation
+project stays separate from the 1,200-account synthetic example.
+
+![Credit Risk Overview in Power BI Desktop](reports/figures/powerbi_1.png)
+
+At a 15% cut and a missed-default weight of five, the simulator detects 541 of
+663 defaults and produces 968 false alerts. The estimated cost is 526 units per
+1,000 accounts. The exact frozen policy costs 520. The interactive grid does
+not change that policy. All 303 validation scenarios matched Python in DAX.
+
+![Decision Threshold Simulator at 15 percent](reports/figures/powerbi_2.png)
 
 ## Run locally
 
