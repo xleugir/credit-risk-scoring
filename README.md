@@ -2,7 +2,7 @@
 
 Can a model rank the likelihood of next-month credit card default and produce reliable probabilities? This educational project compares logistic regression, random forests and XGBoost on Taiwan credit card data. It does not evaluate real credit applications.
 
-**Status** · Validated UCI intake and reproducible partitions. No fitted model or out-of-sample results yet.
+**Status** · Training sample analysis complete. No fitted model or out-of-sample results yet.
 
 ## Power BI · portfolio risk and decision thresholds
 
@@ -22,6 +22,22 @@ uv run --locked python -m pytest -q tests/uci_integration.py
 ```
 
 The default tests use synthetic fixtures offline. The data command downloads and verifies the workbook. The splits command writes local ID lists and a manifest. The final command runs the separate integration test. See the [data dictionary and split design](docs/data.md). Alternatively, place the original UCI ZIP at `data/raw/uci350.zip` or the extracted Excel file at `data/raw/uci350.xls`. Local data and model artifacts stay out of version control. The committed `uv.lock` pins the dependencies.
+
+## Training sample analysis
+
+[Read the illustrated report](reports/eda.md) | [Aggregate tables](reports/statistics.md) | [Guided notebook in French](notebooks/02_eda.ipynb)
+
+Among 18,000 training accounts, 3,982 defaulted the following month (22.12%). The observed rate was 11.37% with no positive repayment status and 69.22% with positive status in all six months. These are historical group rates.
+
+![Observed default rates by repayment history](reports/figures/arrears.png)
+
+After preparing the local splits once, regenerate the statistical appendix and six figures from the repository root. The narrative report interprets the pinned sample. The notebook uses the same calculations and writes its figures under the ignored artifacts directory.
+
+```sh
+uv run --locked python -m credit_risk.eda
+uv run --locked --group notebooks jupyter lab notebooks/02_eda.ipynb
+```
+
 
 ## Study design
 
