@@ -2,7 +2,7 @@
 
 Can a model rank the likelihood of next-month credit card default and produce reliable probabilities? This educational project compares logistic regression, random forests and XGBoost on Taiwan credit card data. It does not evaluate real credit applications.
 
-**Status** · Training sample analysis complete. No fitted model or out-of-sample results yet.
+**Status** · Financial preprocessing checked on training folds. Model selection and final evaluation are pending.
 
 ## Power BI · portfolio risk and decision thresholds
 
@@ -38,6 +38,16 @@ uv run --locked python -m credit_risk.eda
 uv run --locked --group notebooks jupyter lab notebooks/02_eda.ipynb
 ```
 
+
+## Financial features and preprocessing
+
+[Feature definitions and training-only checks](docs/features.md) cover the 19 raw inputs,
+nine financial summaries, one availability indicator and the linear and tree pipelines.
+After local intake, run the paired five-fold diagnostic with a fixed logistic regression.
+
+```sh
+uv run --locked python -m credit_risk.check_features
+```
 
 ## Study design
 
