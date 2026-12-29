@@ -15,3 +15,16 @@
 ## Power BI controls
 
 After freezing the model and policy, build an exploratory report from the validation split alone. The interactive grid has 101 cuts and three hypothetical FN weights with FP fixed to one. The dashboard never changes the chosen model, calibrator, threshold or test report. Reconcile the aggregate confusion counts and probability metrics with Python. Report the exact frozen policy separately. This dataset supports a historical snapshot, not live monitoring or evaluation of drift across production months.
+
+## Locked evaluation implementation
+
+One forward pass on the 6,000 held-out accounts. Compare only the v1 inclusive cut
+0.15547311534621666 and 0.50 at fixed FP and FN weights 1 and 5. Report log loss
+(natural logarithm) and F1 alongside the metrics above. Use ten equally sized
+score groups for the reliability diagram. Use 2,000 ordinary account bootstrap
+resamples with replacement, seed 42, without refitting. Both policies share
+each draw. Report marginal 2.5th and 97.5th percentiles, including those of
+the paired reduction (reference minus frozen) and that reduction divided by
+the reference cost in each draw. Exclude one-class draws and undefined ratios
+from their intervals and retain effective counts. The local lock and aggregate
+report prevent accidental repeats. Render subsequent figures from JSON alone.
