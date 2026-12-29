@@ -2,7 +2,7 @@
 
 Can a model rank the likelihood of next-month credit card default and produce reliable probabilities? This educational project compares logistic regression, random forests and XGBoost on Taiwan credit card data. It does not evaluate real credit applications.
 
-**Status** · Starter code for data intake and an illustrative error-cost calculation. No fitted model or out-of-sample results yet.
+**Status** · Validated UCI intake and reproducible partitions. No fitted model or out-of-sample results yet.
 
 ## Power BI · portfolio risk and decision thresholds
 
@@ -17,9 +17,11 @@ uv sync --locked
 uv run --locked ruff check .
 uv run --locked python -m pytest -q
 uv run --locked python -m credit_risk.data
+uv run --locked python -m credit_risk.splits
+uv run --locked python -m pytest -q tests/uci_integration.py
 ```
 
-The last command downloads the original workbook and checks its schema. Alternatively, place the original UCI ZIP at `data/raw/uci350.zip` or the extracted Excel file at `data/raw/uci350.xls`. Local data and model artifacts stay out of version control. The first successful sync generates `uv.lock`. Use `uv sync --locked` once the lockfile is committed.
+The default tests use synthetic fixtures offline. The data command downloads and verifies the workbook. The splits command writes local ID lists and a manifest. The final command runs the separate integration test. See the [data dictionary and split design](docs/data.md). Alternatively, place the original UCI ZIP at `data/raw/uci350.zip` or the extracted Excel file at `data/raw/uci350.xls`. Local data and model artifacts stay out of version control. The committed `uv.lock` pins the dependencies.
 
 ## Study design
 
