@@ -3,7 +3,7 @@
 **Selected predictor: Random Forest with sigmoid calibration.** Its validation Brier
 loss was 0.13105561, just 0.00002165 below sigmoid LightGBM. This small difference
 determines the result under the [predefined rule](../docs/protocol.md). It provides
-little evidence of superiority on new cohorts. The final test remains locked.
+little evidence of superiority on new cohorts. The test was still locked during calibration.
 
 ## Design
 

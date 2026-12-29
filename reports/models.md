@@ -94,7 +94,7 @@ RandomizedSearchCV collects scores without automatic refitting. Each family adva
 its highest mean held-fold ROC-AUC, including the reference if it wins. Exact ties
 keep the first configuration evaluated. Brier is stored as a positive loss. The
 raw and enriched comparisons in the tables refer to the input representation.
-All probabilities here are uncalibrated. No final predictor has been chosen.
+All probabilities here are uncalibrated. Final selection followed in the [calibration study](calibration.md).
 
 ### Reading the metrics
 
