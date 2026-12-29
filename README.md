@@ -2,7 +2,52 @@
 
 Can a model rank the likelihood of next-month credit card default and produce reliable probabilities? This educational project compares logistic regression, random forests, XGBoost and LightGBM on Taiwan credit card data. It does not evaluate real credit applications.
 
-**Status** · Power BI validation dashboard reconciled with Python. The final test remains locked.
+**Status** · Final holdout evaluated once. Model, calibration and decision policy unchanged.
+
+## Final holdout
+
+[Full tables and confidence intervals](reports/holdout.md) | [Aggregate results](reports/metrics.json) | [Protocol](docs/protocol.md)
+
+On 6,000 held-out accounts, the sigmoid-calibrated forest detected 1,030 of
+1,327 defaults at the frozen 15.5473% cut. Compared with 50%, this caught
+551 additional defaults at the expense of 1,656 additional false alerts.
+The flag rate rose from 12.03% to 48.82% and precision fell from 66.34% to
+35.17%. A review team would need capacity for 2,929 alerts instead of 722.
+
+At hypothetical costs of one unit per false alert and five per missed default,
+the cost fell from 747.17 to 564.00 units per 1,000 accounts. The paired
+reduction was 24.51% (95% bootstrap interval 20.02–28.72%). This comparison
+depends on constant costs and does not estimate realized savings.
+
+![Final holdout reliability and simulated cost](reports/figures/holdout_quality.png)
+
+| Metric | Selection validation | Final holdout |
+|---|---:|---:|
+| ROC-AUC | 0.79578 | 0.77940 |
+| Average precision | 0.57162 | 0.55567 |
+| Brier score | 0.13106 | 0.13489 |
+| Log loss | 0.41816 | 0.42969 |
+| Recall at the frozen cut | 80.39% | 77.62% |
+| Cost per 1,000 | 520 | 564 |
+
+Ranking and probability quality were weaker on the holdout. Validation was
+used for selection. Sampling variation and selection optimism could both
+contribute to the difference. Mean PD (22.19%) tracked prevalence (22.12%),
+but in the seventh ordered group of 600 accounts the mean was 20.29% and the
+observed rate was 15.50%. The calibration points use equal counts, unlike
+the fixed-width validation bands in Power BI. A close overall mean can mask
+local errors.
+
+The intervals reflect account sampling with the trained system held fixed.
+They omit training uncertainty and changes in costs or population. This
+random split of Taiwanese cardholders in 2005 provides no out-of-time or
+cross-market validation. The historical data cannot establish the impact
+of acting on alerts.
+
+The evaluation code was committed before scoring at `5562506`. Regenerate
+the tables and figures from JSON alone with `uv run --locked python -m credit_risk.holdout_report`.
+The original holdout is now spent. Any future model selection requires a new
+independent evaluation sample.
 
 ## Power BI · portfolio risk and decision thresholds
 
@@ -83,7 +128,7 @@ uv run --locked python -m credit_risk.benchmark_report
 
 The sigmoid-calibrated Random Forest achieved the lowest validation Brier loss
 (0.131056), narrowly ahead of sigmoid LightGBM (0.131077). The selection uses
-3,000 validation accounts and leaves the final test untouched.
+3,000 validation accounts and preceded the one-time holdout evaluation.
 
 ![Validation reliability by family](reports/figures/calibration.png)
 
