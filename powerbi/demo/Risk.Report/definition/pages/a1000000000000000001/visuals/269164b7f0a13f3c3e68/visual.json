@@ -1,0 +1,185 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "269164b7f0a13f3c3e68",
+  "position": {
+    "x": 20,
+    "y": 550,
+    "width": 1320,
+    "height": 192,
+    "z": 8000,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bands"
+                    }
+                  },
+                  "Property": "StartPct"
+                }
+              },
+              "queryRef": "Bands.StartPct",
+              "nativeQueryRef": "StartPct"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bands"
+                    }
+                  },
+                  "Property": "Accounts"
+                }
+              },
+              "queryRef": "Bands.Accounts",
+              "nativeQueryRef": "Accounts"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bands"
+                    }
+                  },
+                  "Property": "Defaults"
+                }
+              },
+              "queryRef": "Bands.Defaults",
+              "nativeQueryRef": "Defaults"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bands"
+                    }
+                  },
+                  "Property": "Default rate"
+                }
+              },
+              "queryRef": "Bands.Default rate",
+              "nativeQueryRef": "Default rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bands"
+                    }
+                  },
+                  "Property": "Mean PD"
+                }
+              },
+              "queryRef": "Bands.Mean PD",
+              "nativeQueryRef": "Mean PD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bands"
+                    }
+                  },
+                  "Property": "Brier score"
+                }
+              },
+              "queryRef": "Bands.Brier score",
+              "nativeQueryRef": "Brier score"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Risk bands  /  10 percentage points each, last band includes 100%'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#123451'"
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

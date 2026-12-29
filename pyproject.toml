@@ -1,0 +1,40 @@
+[project]
+name = "credit-risk-scoring"
+version = "0.1.0"
+description = "Next-month credit card default prediction on UCI 350"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<4",
+  "scipy>=1.12,<2",
+  "xlrd>=2.0.1,<3",
+  "scikit-learn>=1.6,<2",
+  "xgboost>=2.1,<4",
+  "joblib>=1.4,<2",
+  "fastapi>=0.115,<1",
+  "pydantic>=2.8,<3",
+  "uvicorn>=0.30,<1",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8,<10",
+  "httpx>=0.27,<1",
+  "ruff>=0.9,<1",
+  "matplotlib>=3.9,<4",
+  "seaborn>=0.13,<1",
+  "shap>=0.47,<1",
+]
+notebooks = ["jupyterlab>=4,<5", "ipykernel>=6,<8"]
+boost = ["lightgbm>=4.5,<5"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

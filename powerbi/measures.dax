@@ -1,0 +1,65 @@
+// Bands
+Accounts = SUM(Bands[N])
+
+// Bands
+Defaults = SUM(Bands[Bad])
+
+// Bands
+Default rate = DIVIDE([Defaults], [Accounts])
+
+// Bands
+Mean PD = DIVIDE(SUM(Bands[ScoreTotal]), [Accounts])
+
+// Bands
+Brier score = DIVIDE(SUM(Bands[ErrorTotal]), [Accounts])
+
+// Curve
+Threshold = SELECTEDVALUE(Pick[ThresholdPct], 50)
+
+// Curve
+Miss weight = SELECTEDVALUE(Penalty[Weight], 5)
+
+// Curve
+FP = VAR k = [Threshold] RETURN CALCULATE(MAX(Curve[FalsePos]), REMOVEFILTERS(Curve), Curve[CutPct] = k)
+
+// Curve
+FN = VAR k = [Threshold] RETURN CALCULATE(MAX(Curve[FalseNeg]), REMOVEFILTERS(Curve), Curve[CutPct] = k)
+
+// Curve
+TP = VAR k = [Threshold] RETURN CALCULATE(MAX(Curve[TruePos]), REMOVEFILTERS(Curve), Curve[CutPct] = k)
+
+// Curve
+TN = VAR k = [Threshold] RETURN CALCULATE(MAX(Curve[TrueNeg]), REMOVEFILTERS(Curve), Curve[CutPct] = k)
+
+// Curve
+Recall = DIVIDE([TP], [TP] + [FN])
+
+// Curve
+Precision = DIVIDE([TP], [TP] + [FP])
+
+// Curve
+Flag rate = DIVIDE([FP] + [TP], [FP] + [FN] + [TP] + [TN])
+
+// Curve
+Cost = [FP] + [Miss weight] * [FN]
+
+// Curve
+Cost per 1000 = DIVIDE(1000 * [Cost], [FP] + [FN] + [TP] + [TN])
+
+// Curve
+Benchmark = VAR w = [Miss weight] RETURN CALCULATE(MAX(Curve[FalsePos]) + w * MAX(Curve[FalseNeg]), REMOVEFILTERS(Curve), Curve[CutPct] = 50)
+
+// Curve
+Relative saving = DIVIDE([Benchmark] - [Cost], [Benchmark])
+
+// Curve
+Cost by cut = IF(HASONEVALUE(Curve[CutPct]), MAX(Curve[FalsePos]) + [Miss weight] * MAX(Curve[FalseNeg]))
+
+// Curve
+False alerts = IF(HASONEVALUE(Curve[CutPct]), MAX(Curve[FalsePos]))
+
+// Curve
+Missed defaults = IF(HASONEVALUE(Curve[CutPct]), MAX(Curve[FalseNeg]))
+
+// Curve
+Active point = IF(SELECTEDVALUE(Curve[CutPct]) = [Threshold], [Cost])

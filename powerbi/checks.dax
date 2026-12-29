@@ -1,0 +1,14 @@
+// Run in DAX query view. Compare the 303 rows with checks.csv for this snapshot.
+EVALUATE
+SELECTCOLUMNS (
+    CROSSJOIN ( VALUES ( Pick[ThresholdPct] ), VALUES ( Penalty[Weight] ) ),
+    "cut_pct", Pick[ThresholdPct],
+    "fn_weight", Penalty[Weight],
+    "fp", [FP],
+    "fn", [FN],
+    "tp", [TP],
+    "tn", [TN],
+    "cost", [Cost],
+    "cost_1000", [Cost per 1000]
+)
+ORDER BY [cut_pct], [fn_weight]

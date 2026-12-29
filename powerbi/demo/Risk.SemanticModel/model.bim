@@ -1,0 +1,259 @@
+{
+  "name": "Risk",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Bands",
+        "columns": [
+          {
+            "name": "StartPct",
+            "dataType": "int64",
+            "sourceColumn": "StartPct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "N",
+            "dataType": "int64",
+            "sourceColumn": "N",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Bad",
+            "dataType": "int64",
+            "sourceColumn": "Bad",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ScoreTotal",
+            "dataType": "double",
+            "sourceColumn": "ScoreTotal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ErrorTotal",
+            "dataType": "double",
+            "sourceColumn": "ErrorTotal",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Bands",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [StartPct = Int64.Type, N = Int64.Type, Bad = Int64.Type, ScoreTotal = number, ErrorTotal = number], {\n    {0, 329, 26, 17.850700000000003, 23.870418770000004},\n    {10, 255, 48, 37.703500000000034, 38.86722940999997},\n    {20, 235, 49, 58.3019, 38.639416329999975},\n    {30, 163, 43, 56.21759999999999, 32.6342912},\n    {40, 116, 54, 51.52979999999997, 28.77523962000001},\n    {50, 53, 24, 28.891599999999997, 13.503406739999999},\n    {60, 31, 15, 19.969200000000004, 8.480177359999999},\n    {70, 16, 9, 11.9136, 4.4941106600000005},\n    {80, 2, 2, 1.6999, 0.04568885000000001},\n    {90, 0, 0, 0.0, 0.0}\n})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Accounts",
+            "expression": "SUM(Bands[N])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Defaults",
+            "expression": "SUM(Bands[Bad])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Default rate",
+            "expression": "DIVIDE([Defaults], [Accounts])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Mean PD",
+            "expression": "DIVIDE(SUM(Bands[ScoreTotal]), [Accounts])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Brier score",
+            "expression": "DIVIDE(SUM(Bands[ErrorTotal]), [Accounts])",
+            "formatString": "0.0000"
+          }
+        ]
+      },
+      {
+        "name": "Curve",
+        "columns": [
+          {
+            "name": "CutPct",
+            "dataType": "int64",
+            "sourceColumn": "CutPct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FalsePos",
+            "dataType": "int64",
+            "sourceColumn": "FalsePos",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FalseNeg",
+            "dataType": "int64",
+            "sourceColumn": "FalseNeg",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TruePos",
+            "dataType": "int64",
+            "sourceColumn": "TruePos",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TrueNeg",
+            "dataType": "int64",
+            "sourceColumn": "TrueNeg",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Curve",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [CutPct = Int64.Type, FalsePos = Int64.Type, FalseNeg = Int64.Type, TruePos = Int64.Type, TrueNeg = Int64.Type], {\n    {0, 930, 0, 270, 0},\n    {1, 910, 1, 269, 20},\n    {2, 885, 2, 268, 45},\n    {3, 853, 3, 267, 77},\n    {4, 818, 5, 265, 112},\n    {5, 790, 9, 261, 140},\n    {6, 765, 11, 259, 165},\n    {7, 736, 14, 256, 194},\n    {8, 698, 16, 254, 232},\n    {9, 660, 20, 250, 270},\n    {10, 627, 26, 244, 303},\n    {11, 602, 28, 242, 328},\n    {12, 570, 36, 234, 360},\n    {13, 550, 41, 229, 380},\n    {14, 532, 42, 228, 398},\n    {15, 514, 48, 222, 416},\n    {16, 495, 51, 219, 435},\n    {17, 476, 55, 215, 454},\n    {18, 454, 60, 210, 476},\n    {19, 436, 64, 206, 494},\n    {20, 420, 74, 196, 510},\n    {21, 397, 78, 192, 533},\n    {22, 375, 84, 186, 555},\n    {23, 357, 89, 181, 573},\n    {24, 338, 92, 178, 592},\n    {25, 318, 94, 176, 612},\n    {26, 300, 98, 172, 630},\n    {27, 282, 105, 165, 648},\n    {28, 263, 107, 163, 667},\n    {29, 246, 112, 158, 684},\n    {30, 234, 123, 147, 696},\n    {31, 216, 128, 142, 714},\n    {32, 194, 133, 137, 736},\n    {33, 182, 138, 132, 748},\n    {34, 179, 140, 130, 751},\n    {35, 170, 145, 125, 760},\n    {36, 153, 149, 121, 777},\n    {37, 145, 156, 114, 785},\n    {38, 130, 159, 111, 800},\n    {39, 122, 162, 108, 808},\n    {40, 114, 166, 104, 816},\n    {41, 103, 173, 97, 827},\n    {42, 94, 178, 92, 836},\n    {43, 89, 185, 85, 841},\n    {44, 81, 191, 79, 849},\n    {45, 77, 196, 74, 853},\n    {46, 71, 203, 67, 859},\n    {47, 67, 206, 64, 863},\n    {48, 62, 209, 61, 868},\n    {49, 54, 214, 56, 876},\n    {50, 52, 220, 50, 878},\n    {51, 48, 221, 49, 882},\n    {52, 42, 224, 46, 888},\n    {53, 40, 226, 44, 890},\n    {54, 38, 229, 41, 892},\n    {55, 35, 231, 39, 895},\n    {56, 34, 235, 35, 896},\n    {57, 29, 240, 30, 901},\n    {58, 27, 242, 28, 903},\n    {59, 25, 243, 27, 905},\n    {60, 23, 244, 26, 907},\n    {61, 22, 246, 24, 908},\n    {62, 20, 248, 22, 910},\n    {63, 19, 249, 21, 911},\n    {64, 17, 250, 20, 913},\n    {65, 14, 252, 18, 916},\n    {66, 9, 254, 16, 921},\n    {67, 8, 255, 15, 922},\n    {68, 7, 255, 15, 923},\n    {69, 7, 259, 11, 923},\n    {70, 7, 259, 11, 923},\n    {71, 7, 260, 10, 923},\n    {72, 6, 262, 8, 924},\n    {73, 6, 262, 8, 924},\n    {74, 5, 265, 5, 925},\n    {75, 3, 265, 5, 927},\n    {76, 1, 265, 5, 929},\n    {77, 1, 266, 4, 929},\n    {78, 0, 266, 4, 930},\n    {79, 0, 266, 4, 930},\n    {80, 0, 268, 2, 930},\n    {81, 0, 268, 2, 930},\n    {82, 0, 268, 2, 930},\n    {83, 0, 268, 2, 930},\n    {84, 0, 269, 1, 930},\n    {85, 0, 269, 1, 930},\n    {86, 0, 269, 1, 930},\n    {87, 0, 270, 0, 930},\n    {88, 0, 270, 0, 930},\n    {89, 0, 270, 0, 930},\n    {90, 0, 270, 0, 930},\n    {91, 0, 270, 0, 930},\n    {92, 0, 270, 0, 930},\n    {93, 0, 270, 0, 930},\n    {94, 0, 270, 0, 930},\n    {95, 0, 270, 0, 930},\n    {96, 0, 270, 0, 930},\n    {97, 0, 270, 0, 930},\n    {98, 0, 270, 0, 930},\n    {99, 0, 270, 0, 930},\n    {100, 0, 270, 0, 930}\n})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Threshold",
+            "expression": "SELECTEDVALUE(Pick[ThresholdPct], 50)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Miss weight",
+            "expression": "SELECTEDVALUE(Penalty[Weight], 5)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "FP",
+            "expression": "VAR k = [Threshold] RETURN CALCULATE(MAX(Curve[FalsePos]), REMOVEFILTERS(Curve), Curve[CutPct] = k)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "FN",
+            "expression": "VAR k = [Threshold] RETURN CALCULATE(MAX(Curve[FalseNeg]), REMOVEFILTERS(Curve), Curve[CutPct] = k)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "TP",
+            "expression": "VAR k = [Threshold] RETURN CALCULATE(MAX(Curve[TruePos]), REMOVEFILTERS(Curve), Curve[CutPct] = k)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "TN",
+            "expression": "VAR k = [Threshold] RETURN CALCULATE(MAX(Curve[TrueNeg]), REMOVEFILTERS(Curve), Curve[CutPct] = k)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Recall",
+            "expression": "DIVIDE([TP], [TP] + [FN])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Precision",
+            "expression": "DIVIDE([TP], [TP] + [FP])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Flag rate",
+            "expression": "DIVIDE([FP] + [TP], [FP] + [FN] + [TP] + [TN])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Cost",
+            "expression": "[FP] + [Miss weight] * [FN]",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cost per 1000",
+            "expression": "DIVIDE(1000 * [Cost], [FP] + [FN] + [TP] + [TN])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Benchmark",
+            "expression": "VAR w = [Miss weight] RETURN CALCULATE(MAX(Curve[FalsePos]) + w * MAX(Curve[FalseNeg]), REMOVEFILTERS(Curve), Curve[CutPct] = 50)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Relative saving",
+            "expression": "DIVIDE([Benchmark] - [Cost], [Benchmark])",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Cost by cut",
+            "expression": "IF(HASONEVALUE(Curve[CutPct]), MAX(Curve[FalsePos]) + [Miss weight] * MAX(Curve[FalseNeg]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "False alerts",
+            "expression": "IF(HASONEVALUE(Curve[CutPct]), MAX(Curve[FalsePos]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Missed defaults",
+            "expression": "IF(HASONEVALUE(Curve[CutPct]), MAX(Curve[FalseNeg]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Active point",
+            "expression": "IF(SELECTEDVALUE(Curve[CutPct]) = [Threshold], [Cost])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "Pick",
+        "columns": [
+          {
+            "name": "ThresholdPct",
+            "dataType": "int64",
+            "sourceColumn": "ThresholdPct",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Pick",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [ThresholdPct = Int64.Type], {\n    {0},\n    {1},\n    {2},\n    {3},\n    {4},\n    {5},\n    {6},\n    {7},\n    {8},\n    {9},\n    {10},\n    {11},\n    {12},\n    {13},\n    {14},\n    {15},\n    {16},\n    {17},\n    {18},\n    {19},\n    {20},\n    {21},\n    {22},\n    {23},\n    {24},\n    {25},\n    {26},\n    {27},\n    {28},\n    {29},\n    {30},\n    {31},\n    {32},\n    {33},\n    {34},\n    {35},\n    {36},\n    {37},\n    {38},\n    {39},\n    {40},\n    {41},\n    {42},\n    {43},\n    {44},\n    {45},\n    {46},\n    {47},\n    {48},\n    {49},\n    {50},\n    {51},\n    {52},\n    {53},\n    {54},\n    {55},\n    {56},\n    {57},\n    {58},\n    {59},\n    {60},\n    {61},\n    {62},\n    {63},\n    {64},\n    {65},\n    {66},\n    {67},\n    {68},\n    {69},\n    {70},\n    {71},\n    {72},\n    {73},\n    {74},\n    {75},\n    {76},\n    {77},\n    {78},\n    {79},\n    {80},\n    {81},\n    {82},\n    {83},\n    {84},\n    {85},\n    {86},\n    {87},\n    {88},\n    {89},\n    {90},\n    {91},\n    {92},\n    {93},\n    {94},\n    {95},\n    {96},\n    {97},\n    {98},\n    {99},\n    {100}\n})"
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Penalty",
+        "columns": [
+          {
+            "name": "Weight",
+            "dataType": "int64",
+            "sourceColumn": "Weight",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Penalty",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Weight = Int64.Type], {\n    {2},\n    {5},\n    {10}\n})"
+            }
+          }
+        ],
+        "measures": []
+      }
+    ]
+  }
+}
