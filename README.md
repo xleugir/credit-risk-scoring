@@ -2,7 +2,7 @@
 
 Can a model rank the likelihood of next-month credit card default and produce reliable probabilities? This educational project compares logistic regression, random forests, XGBoost and LightGBM on Taiwan credit card data. It does not evaluate real credit applications.
 
-**Status** · Training-only model comparison complete. Calibration, final selection and holdout evaluation are pending.
+**Status** · Probability calibration and validation selection complete. Threshold selection and the final evaluation are pending.
 
 ## Power BI · portfolio risk and decision thresholds
 
@@ -63,6 +63,16 @@ class weights and financial features. No external split enters the search.
 uv run --locked --group boost python -m credit_risk.benchmark
 uv run --locked python -m credit_risk.benchmark_report
 ```
+
+## Probability calibration
+
+[Validation comparison](reports/calibration.md) | [Group counts and rates](reports/reliability.md)
+
+The sigmoid-calibrated Random Forest achieved the lowest validation Brier loss
+(0.131056), narrowly ahead of sigmoid LightGBM (0.131077). The selection uses
+3,000 validation accounts and leaves the final test untouched.
+
+![Validation reliability by family](reports/figures/calibration.png)
 
 ## Study design
 
