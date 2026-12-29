@@ -3,9 +3,9 @@
   "name": "6fe243f27f6456baf5a8",
   "position": {
     "x": 20,
-    "y": 247,
+    "y": 420,
     "width": 655,
-    "height": 326,
+    "height": 384,
     "z": 12000,
     "tabOrder": 12000
   },
@@ -112,7 +112,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#123451'"
+                      "Value": "'#102D49'"
                     }
                   }
                 }
@@ -156,6 +156,69 @@
                 }
               }
             }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "selector": {
+            "metadata": "Curve.Cost by cut"
+          },
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#102D49'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Curve.Active point"
+          },
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#008F91'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Curve.Active point"
           }
         }
       ]

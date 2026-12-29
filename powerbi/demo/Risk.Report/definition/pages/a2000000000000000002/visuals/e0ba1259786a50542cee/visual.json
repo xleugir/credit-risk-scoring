@@ -3,8 +3,8 @@
   "name": "e0ba1259786a50542cee",
   "position": {
     "x": 20,
-    "y": 18,
-    "width": 251,
+    "y": 82,
+    "width": 290,
     "height": 98,
     "z": 1000,
     "tabOrder": 1000
@@ -47,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Threshold (%)  /  default 50'"
+                  "Value": "'Threshold (%)   /   default 50'"
                 }
               }
             },
@@ -63,7 +63,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#123451'"
+                      "Value": "'#102D49'"
                     }
                   }
                 }

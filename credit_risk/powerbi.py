@@ -5,7 +5,7 @@ import json
 from bisect import bisect_right
 from pathlib import Path
 from random import Random
-from shutil import copytree, ignore_patterns
+from shutil import copytree
 
 from credit_risk.costs import count_errors
 
@@ -70,7 +70,9 @@ def write_snapshot(data, directory):
         for cut, fp, fn, tp, tn in data["Curve"]:
             for weight in (2, 5, 10):
                 cost = fp + weight * fn
-                writer.writerow([cut, weight, fp, fn, tp, tn, cost, 1000 * cost / (fp + fn + tp + tn)])
+                writer.writerow(
+                    [cut, weight, fp, fn, tp, tn, cost, 1000 * cost / (fp + fn + tp + tn)]
+                )
 
 
 def export_validation(y_true, p_default, *, split, output):
@@ -83,7 +85,31 @@ def export_validation(y_true, p_default, *, split, output):
     folder = Path(output)
     if folder.exists():
         raise FileExistsError("Use a new snapshot folder to preserve changes in Desktop")
-    copytree(TEMPLATE, folder, ignore=ignore_patterns(".pbi", "*.pbix", "*.csv", "*.pbit"))
+
+    def skip_local_files(directory, names):
+        allowed = {
+            "Risk.pbip",
+            "Risk.Report",
+            "Risk.SemanticModel",
+            "definition",
+            "pages",
+            "visuals",
+            "definition.pbir",
+            "definition.pbism",
+            "model.bim",
+            "page.json",
+            "pages.json",
+            "report.json",
+            "version.json",
+            "visual.json",
+        }
+        return [
+            n
+            for n in names
+            if n not in allowed and not (len(n) == 20 and all(c in "0123456789abcdef" for c in n))
+        ]
+
+    copytree(TEMPLATE, folder, ignore=skip_local_files)
     write_snapshot(data, folder)
     for path in (folder / "Risk.Report").rglob("*.json"):
         text = path.read_text(encoding="utf-8").replace("DEMO ONLY", "VALIDATION")

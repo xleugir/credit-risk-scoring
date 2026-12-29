@@ -63,3 +63,6 @@ Missed defaults = IF(HASONEVALUE(Curve[CutPct]), MAX(Curve[FalseNeg]))
 
 // Curve
 Active point = IF(SELECTEDVALUE(Curve[CutPct]) = [Threshold], [Cost])
+
+// Bands
+Snapshot = "DEMO ONLY    /    1,200 simulated accounts    •    Synthetic snapshot    /    FP 1    •    FN 2, 5 or 10"

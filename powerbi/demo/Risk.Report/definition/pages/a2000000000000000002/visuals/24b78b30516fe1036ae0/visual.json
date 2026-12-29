@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "24b78b30516fe1036ae0",
   "position": {
-    "x": 353,
-    "y": 585,
-    "width": 321,
-    "height": 155,
+    "x": 464,
+    "y": 304,
+    "width": 284,
+    "height": 104,
     "z": 15000,
     "tabOrder": 15000
   },
@@ -47,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cost per 1,000 accounts'"
+                  "Value": "'Cost per 1,000'"
                 }
               }
             },
@@ -63,7 +63,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#123451'"
+                      "Value": "'#102D49'"
                     }
                   }
                 }
@@ -131,7 +131,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "25D"
+                  "Value": "24D"
                 }
               }
             },
@@ -147,7 +147,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#125E67'"
+                      "Value": "'#008F91'"
                     }
                   }
                 }

@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "94c16a08d3712114913f",
   "position": {
-    "x": 932,
-    "y": 18,
-    "width": 408,
+    "x": 970,
+    "y": 82,
+    "width": 370,
     "height": 98,
     "z": 5000,
     "tabOrder": 5000
@@ -47,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'DEMO ONLY  /  Total cost in units'"
+                  "Value": "'Simulated cost   /   units'"
                 }
               }
             },
@@ -63,7 +63,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#102D49'"
                     }
                   }
                 }
@@ -131,7 +131,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "25D"
+                  "Value": "24D"
                 }
               }
             },
@@ -147,7 +147,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#58E1CD'"
+                      "Value": "'#102D49'"
                     }
                   }
                 }

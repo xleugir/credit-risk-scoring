@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "2079f0c230b81e68d8ee",
   "position": {
-    "x": 281,
-    "y": 18,
-    "width": 251,
+    "x": 320,
+    "y": 82,
+    "width": 240,
     "height": 98,
     "z": 2000,
     "tabOrder": 2000
@@ -47,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'FN cost  /  FP cost = 1'"
+                  "Value": "'Miss cost   /   FP = 1'"
                 }
               }
             },
@@ -63,7 +63,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#123451'"
+                      "Value": "'#102D49'"
                     }
                   }
                 }

@@ -75,6 +75,10 @@
             "name": "Brier score",
             "expression": "DIVIDE(SUM(Bands[ErrorTotal]), [Accounts])",
             "formatString": "0.0000"
+          },
+          {
+            "name": "Snapshot",
+            "expression": "\"DEMO ONLY    /    1,200 simulated accounts    •    Synthetic snapshot    /    FP 1    •    FN 2, 5 or 10\""
           }
         ]
       },

@@ -3,9 +3,9 @@
   "name": "a1bb0745e2ee4faca743",
   "position": {
     "x": 20,
-    "y": 166,
+    "y": 204,
     "width": 548,
-    "height": 370,
+    "height": 278,
     "z": 6000,
     "tabOrder": 6000
   },
@@ -98,7 +98,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#123451'"
+                      "Value": "'#102D49'"
                     }
                   }
                 }
@@ -139,6 +139,28 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "selector": {
+            "metadata": "Bands.Accounts"
+          },
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#102D49'"
+                    }
+                  }
                 }
               }
             }

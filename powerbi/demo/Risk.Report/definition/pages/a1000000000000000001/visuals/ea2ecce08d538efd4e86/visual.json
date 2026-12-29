@@ -3,9 +3,9 @@
   "name": "ea2ecce08d538efd4e86",
   "position": {
     "x": 20,
-    "y": 20,
+    "y": 82,
     "width": 256,
-    "height": 132,
+    "height": 110,
     "z": 1000,
     "tabOrder": 1000
   },
@@ -47,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'DEMO ONLY  /  Accounts'"
+                  "Value": "'Accounts'"
                 }
               }
             },
@@ -63,7 +63,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#102D49'"
                     }
                   }
                 }
@@ -131,7 +131,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "25D"
+                  "Value": "24D"
                 }
               }
             },
@@ -147,7 +147,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#58E1CD'"
+                      "Value": "'#008F91'"
                     }
                   }
                 }
