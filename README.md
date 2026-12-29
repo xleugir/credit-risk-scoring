@@ -51,7 +51,7 @@ independent evaluation sample.
 
 ## Local scoring service
 
-[FastAPI and Swagger guide](docs/api.md) | [Synthetic request](examples/predict.json)
+[FastAPI and Swagger guide](docs/api.md) | [Synthetic request](examples/predict.json) | [Docker guide](docs/docker.md)
 
 The local service exposes readiness and next-month default predictions using
 the same frozen pipeline and policy. Model files stay outside Git.
