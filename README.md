@@ -2,7 +2,7 @@
 
 Can a model rank the likelihood of next-month credit card default and produce reliable probabilities? This educational project compares logistic regression, random forests, XGBoost and LightGBM on Taiwan credit card data. It does not evaluate real credit applications.
 
-**Status** · Calibrated model and decision policy frozen on validation. The final test remains locked.
+**Status** · Frozen model explained and audited on validation. The final test remains locked.
 
 ## Power BI · portfolio risk and decision thresholds
 
@@ -83,6 +83,16 @@ the frozen threshold is approximately 15.55%. On validation it flags 48.10% of a
 and detects 80.39% of defaults. This is a retrospective simulation in arbitrary units.
 
 ![Validation costs by decision threshold](reports/figures/threshold_costs.png)
+
+## Explaining the calibrated probability
+
+[SHAP analysis and synthetic waterfalls](reports/explain.md) | [Subgroup audit](reports/audit.md)
+
+September repayment status had the largest mean absolute contribution on a
+240-account validation sample. The audit uses all 3,000 validation accounts
+at the same frozen threshold.
+
+![Grouped SHAP summary](reports/figures/shap_swarm.png)
 
 ## Study design
 
